@@ -13,7 +13,7 @@ import { formatHours } from '../utils/text';
 import { navigate } from '../hooks/useRoute';
 
 export default function SubjectDetail({ subjectId }: { subjectId: string }) {
-  const { data, updateSubject, deleteSubject, toggleTopic, updateTopic, swapTopicOrder } = useStore();
+  const { data, updateSubject, deleteSubject, toggleTopic, toggleChecklistItem, updateTopic, swapTopicOrder } = useStore();
   const confirm = useConfirm();
   const editor = useTopicEditor();
   const [editingSubject, setEditingSubject] = useState(false);
@@ -154,6 +154,7 @@ export default function SubjectDetail({ subjectId }: { subjectId: string }) {
               topic={t}
               toolNames={t.toolIds.map((id) => editor.toolNameById.get(id)).filter((n): n is string => Boolean(n))}
               onToggle={toggleTopic}
+              onToggleChecklistItem={toggleChecklistItem}
               onEdit={editor.openEdit}
               onDelete={editor.requestDelete}
               onNotes={(id, notes) => updateTopic(id, { notes })}

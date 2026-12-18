@@ -230,6 +230,10 @@ select.input { width: auto; min-width: 150px; }
 .detail-meta { display: flex; gap: 16px; flex-wrap: wrap; }
 .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .detail-block ul { padding-left: 18px; }
+.checklist-list { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 7px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.checklist-item input { accent-color: var(--green); margin-top: 3px; }
+.checklist-done { color: var(--muted); text-decoration: line-through; }
 .day-block { padding: 0; gap: 0; overflow: hidden; }
 .day-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 .day-today { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }

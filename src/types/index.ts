@@ -11,6 +11,12 @@ export interface Subject {
   createdAt: string;
 }
 
+export interface ChecklistItem {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
 export interface Topic {
   id: string;
   subjectId: string;
@@ -21,6 +27,7 @@ export interface Topic {
   week: number | null;
   objectives: string[];
   subtopics: string[];
+  checklistItems: ChecklistItem[];
   toolIds: string[];
   exercises: string[]; // practical exercises
   assignments: string[]; // coding assignments

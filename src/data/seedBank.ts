@@ -11,6 +11,7 @@ export interface SeedSubject {
   track: 'main' | 'parallel';
   hoursPerTopic: number;
   modules: [string, string[]][];
+  checklists?: Record<string, string[]>;
 }
 
 export const SEED_SUBJECTS: SeedSubject[] = [

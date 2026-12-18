@@ -4,7 +4,7 @@ import { SEED_SUBJECTS, type SeedSubject } from './seedBank';
 import { SEED_TOOLS } from './toolCatalog';
 import { parseRoadmapSeed } from './roadmapSeed';
 
-export const DATA_VERSION = 3;
+export const DATA_VERSION = 6;
 const YEAR_DAYS = 365;
 
 /** "A, B and C" or "Heading: A, B and C" -> ["A","B","C"]; titles that aren't lists return []. */
@@ -70,6 +70,11 @@ function buildSubject(
       const isProject = /^project:/i.test(title);
       const projectName = title.replace(/^project:\s*/i, '');
       const day = days.get(`${s.id}:${m}:${i}`) ?? null;
+      const checklistItems = (s.checklists?.[title] ?? []).map((item, index) => ({
+        id: `${s.id}-${order}-check-${index + 1}`,
+        title: item,
+        completed: false,
+      }));
       topics.push({
         id: `${s.id}-${order}`,
         subjectId: s.id,
@@ -82,6 +87,7 @@ function buildSubject(
           ? ['Define the problem and collect or choose a dataset/spec', 'Build the solution end to end', 'Document it and publish it on GitHub']
           : [`Understand ${title}`, 'Explain it in your own words'],
         subtopics: isProject ? [] : splitSubtopics(title),
+        checklistItems,
         toolIds: matchTools(title, s.baseTools),
         exercises: isProject ? [] : [`Practise: ${title} (write the code or solution yourself)`],
         assignments: [],

@@ -89,6 +89,15 @@ export function parseRoadmapSeed(): SeedSubject[] {
     if (topic) currentModule[1].push(topic);
   }
 
+  const analytics = subjects.get('data-analytics');
+  const projectsModule = analytics?.modules.find(([name]) => name.startsWith('Week 5 — Data Analytics Projects'));
+  if (analytics && projectsModule) {
+    const projectNames = projectsModule[1].filter((title) => /^Project:/i.test(title));
+    const checklist = projectsModule[1].filter((title) => !/^Project:/i.test(title));
+    analytics.checklists = Object.fromEntries(projectNames.map((title) => [title, checklist]));
+    projectsModule[1] = projectNames;
+  }
+
   const dsa: SeedSubject = {
     id: 'dsa-cpp',
     name: 'DSA with C++',

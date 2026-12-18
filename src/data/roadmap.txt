@@ -224,15 +224,7 @@ You have completed MySQL basics. Now study advanced SQL.
 
 ## **Week 5 — Data Analytics Projects**
 
-Build these projects from raw data to final business recommendations.
-
-1. E-commerce sales analysis.
-2. Customer churn analysis.
-3. HR employee analysis.
-4. Financial sales analysis.
-5. Retail store performance analysis.
-
-Every project should contain:
+Main project checklist — complete these steps for every project:
 
 - Problem statement
 - Dataset collection
@@ -244,6 +236,14 @@ Every project should contain:
 - Business insights
 - Final report
 - GitHub documentation
+
+Project examples:
+
+1. Project: E-commerce sales analysis.
+2. Project: Customer churn analysis.
+3. Project: HR employee analysis.
+4. Project: Financial sales analysis.
+5. Project: Retail store performance analysis.
 
 # **3. Phase 2 — Excel and Power BI**
 

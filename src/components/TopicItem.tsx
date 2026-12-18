@@ -7,6 +7,7 @@ interface Props {
   subjectName?: string;
   toolNames: string[];
   onToggle: (id: string) => void;
+  onToggleChecklistItem: (topicId: string, itemId: string) => void;
   onEdit: (topic: Topic) => void;
   onDelete: (topic: Topic) => void;
   onNotes: (id: string, notes: string) => void;
@@ -31,7 +32,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 }
 
 function TopicItemBase({
-  topic, subjectName, toolNames, onToggle, onEdit, onDelete, onNotes, onMoveUp, onMoveDown, canMoveUp, canMoveDown,
+  topic, subjectName, toolNames, onToggle, onToggleChecklistItem, onEdit, onDelete, onNotes, onMoveUp, onMoveDown, canMoveUp, canMoveDown,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [notes, setNotes] = useState(topic.notes);
@@ -57,6 +58,11 @@ function TopicItemBase({
           {subjectName && <span className="badge badge-gray">{subjectName}</span>}
           {topic.module && !subjectName && <span className="badge badge-gray">{topic.module}</span>}
           {topic.day && <span className="badge badge-outline">Day {topic.day}</span>}
+          {topic.checklistItems.length > 0 && (
+            <span className="muted small">
+              {topic.checklistItems.filter((item) => item.completed).length}/{topic.checklistItems.length} steps
+            </span>
+          )}
           <span className="muted small">{topic.estimatedHours}h</span>
         </div>
         <div className="row-actions">
@@ -87,6 +93,26 @@ function TopicItemBase({
             {topic.week && <span>Week {topic.week}</span>}
             {topic.completedAt && <span>Completed {topic.completedAt}</span>}
           </div>
+          {topic.checklistItems.length > 0 && (
+            <div className="detail-block">
+              <h4>Project checklist</h4>
+              <ul className="checklist-list">
+                {topic.checklistItems.map((item) => (
+                  <li key={item.id}>
+                    <label className="checklist-item">
+                      <input
+                        type="checkbox"
+                        checked={item.completed}
+                        onChange={() => onToggleChecklistItem(topic.id, item.id)}
+                        aria-label={`${item.completed ? 'Mark' : 'Complete'} "${item.title}" for ${topic.title}`}
+                      />
+                      <span className={item.completed ? 'checklist-done' : ''}>{item.title}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="detail-grid">
             <List title="Learning objectives" items={topic.objectives} />
             <List title="Subtopics" items={topic.subtopics} />

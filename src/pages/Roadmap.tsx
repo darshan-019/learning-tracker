@@ -15,7 +15,7 @@ type WeekFilter = 'all' | 'unscheduled' | number;
 type TaskModal = { mode: 'add'; day: number } | { mode: 'edit'; task: DayTask } | null;
 
 export default function Roadmap() {
-  const { data, toggleTopic, updateTopic, addDayTask, updateDayTask, deleteDayTask, toggleDayTask } = useStore();
+  const { data, toggleTopic, toggleChecklistItem, updateTopic, addDayTask, updateDayTask, deleteDayTask, toggleDayTask } = useStore();
   const confirm = useConfirm();
   const editor = useTopicEditor();
   const start = data.settings.roadmapStartDate;
@@ -92,6 +92,7 @@ export default function Roadmap() {
       subjectName={showSubject ? subjectName(t.subjectId) : undefined}
       toolNames={t.toolIds.map((id) => editor.toolNameById.get(id)).filter((n): n is string => Boolean(n))}
       onToggle={toggleTopic}
+      onToggleChecklistItem={toggleChecklistItem}
       onEdit={editor.openEdit}
       onDelete={editor.requestDelete}
       onNotes={(id, notes) => updateTopic(id, { notes })}

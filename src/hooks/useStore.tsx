@@ -29,6 +29,7 @@ interface StoreApi {
   updateTopic: (id: string, patch: Partial<TopicInput>) => void;
   deleteTopic: (id: string) => void;
   toggleTopic: (id: string) => void;
+  toggleChecklistItem: (topicId: string, itemId: string) => void;
   /** Swaps the manual order of two topics (used for move up / move down). */
   swapTopicOrder: (aId: string, bId: string) => void;
 
@@ -56,7 +57,16 @@ const Ctx = createContext<StoreApi | null>(null);
 function completeTopicsIn(topics: Topic[], ids: string[], date: string): Topic[] {
   if (ids.length === 0) return topics;
   const set = new Set(ids);
-  return topics.map((t) => (set.has(t.id) && !t.completed ? { ...t, completed: true, completedAt: date } : t));
+  return topics.map((t) =>
+    set.has(t.id) && !t.completed
+      ? {
+          ...t,
+          completed: true,
+          completedAt: date,
+          checklistItems: t.checklistItems.map((item) => ({ ...item, completed: true })),
+        }
+      : t,
+  );
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -178,8 +188,34 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setData((d) => ({
       ...d,
       topics: d.topics.map((t) =>
-        t.id === id ? { ...t, completed: !t.completed, completedAt: t.completed ? null : todayStr() } : t,
+        t.id === id
+          ? {
+              ...t,
+              completed: !t.completed,
+              completedAt: t.completed ? null : todayStr(),
+              checklistItems: t.checklistItems.map((item) => ({ ...item, completed: !t.completed })),
+            }
+          : t,
       ),
+    }));
+  }, []);
+
+  const toggleChecklistItem = useCallback((topicId: string, itemId: string) => {
+    setData((d) => ({
+      ...d,
+      topics: d.topics.map((topic) => {
+        if (topic.id !== topicId) return topic;
+        const checklistItems = topic.checklistItems.map((item) =>
+          item.id === itemId ? { ...item, completed: !item.completed } : item,
+        );
+        const completed = checklistItems.length > 0 && checklistItems.every((item) => item.completed);
+        return {
+          ...topic,
+          checklistItems,
+          completed,
+          completedAt: completed ? topic.completedAt ?? todayStr() : null,
+        };
+      }),
     }));
   }, []);
 
@@ -275,6 +311,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateTopic,
       deleteTopic,
       toggleTopic,
+      toggleChecklistItem,
       swapTopicOrder,
       addTool,
       updateTool,

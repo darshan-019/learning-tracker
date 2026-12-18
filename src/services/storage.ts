@@ -2,7 +2,7 @@
  * All LocalStorage access lives here. Loading is defensive: anything missing, malformed or of the wrong type is
  * coerced to a safe default or dropped, and unreadable data is backed up instead of overwritten.
  */
-import type { AppData, DayTask, StudyLog, Subject, Tool, Topic } from '../types';
+import type { AppData, ChecklistItem, DayTask, StudyLog, Subject, Tool, Topic } from '../types';
 import { DATA_VERSION, createSeedData } from '../data/seed';
 import { isValidDateStr, todayStr } from '../utils/dates';
 import { uid } from '../utils/text';
@@ -15,6 +15,77 @@ export interface LoadResult {
   warning: string | null;
   /** true when nothing was stored yet (first run) so the caller should persist the seed once. */
   fresh: boolean;
+}
+
+function refreshSeedData(previous: AppData, startDate: string): AppData {
+  const updated = createSeedData(startDate);
+  const keyOf = (topic: Topic) =>
+    `${topic.subjectId}\u0000${topic.module}\u0000${topic.title.replace(/^project:\s*/i, '')}`;
+  const previousTopics = new Map(previous.topics.map((topic) => [keyOf(topic), topic]));
+  const topicIdMap = new Map<string, string>();
+  const matchedIds = new Set<string>();
+
+  updated.topics = updated.topics.map((topic) => {
+    const old = previousTopics.get(keyOf(topic));
+    if (old) {
+      matchedIds.add(old.id);
+      topicIdMap.set(old.id, topic.id);
+    }
+    const checklistItems = topic.checklistItems.map((item) => {
+      const oldItem = previousTopics.get(`${topic.subjectId}\u0000${topic.module}\u0000${item.title}`);
+      return oldItem ? { ...item, completed: oldItem.completed } : item;
+    });
+    const checklistDone = checklistItems.length > 0 && checklistItems.every((item) => item.completed);
+    const completed = Boolean(old?.completed || checklistDone);
+    return {
+      ...topic,
+      checklistItems,
+      completed,
+      completedAt: completed ? old?.completedAt ?? todayStr() : null,
+      notes: old?.notes ?? topic.notes,
+    };
+  });
+
+  const checklistKeys = new Set(
+    updated.topics.flatMap((topic) =>
+      topic.checklistItems.map((item) => `${topic.subjectId}\u0000${topic.module}\u0000${item.title}`),
+    ),
+  );
+  const checklistParentId = updated.topics.find((topic) => topic.checklistItems.length > 0)?.id;
+  for (const topic of previous.topics) {
+    if (checklistKeys.has(`${topic.subjectId}\u0000${topic.module}\u0000${topic.title}`)) {
+      matchedIds.add(topic.id);
+      if (checklistParentId) topicIdMap.set(topic.id, checklistParentId);
+    }
+  }
+
+  const seedSubjectIds = new Set(updated.subjects.map((subject) => subject.id));
+  const seedTopicIds = new Set(updated.topics.map((topic) => topic.id));
+  const extraSubjects = previous.subjects.filter((subject) => !seedSubjectIds.has(subject.id));
+  const extraTopics = previous.topics.filter(
+    (topic) =>
+      !matchedIds.has(topic.id) &&
+      !seedTopicIds.has(topic.id) &&
+      !checklistKeys.has(`${topic.subjectId}\u0000${topic.module}\u0000${topic.title}`),
+  );
+  const seedToolIds = new Set(updated.tools.map((tool) => tool.id));
+  const extraTools = previous.tools.filter((tool) => !seedToolIds.has(tool.id));
+
+  return {
+    ...updated,
+    subjects: [...updated.subjects, ...extraSubjects],
+    topics: [...updated.topics, ...extraTopics],
+    tools: [...updated.tools, ...extraTools],
+    dayTasks: previous.dayTasks.map((task) => ({
+      ...task,
+      topicId: topicIdMap.get(task.topicId) ?? task.topicId,
+    })),
+    logs: previous.logs.map((log) => ({
+      ...log,
+      topicIds: log.topicIds.map((id) => topicIdMap.get(id) ?? id),
+    })),
+    settings: { ...updated.settings, theme: previous.settings.theme },
+  };
 }
 
 // ---------- coercion helpers ----------
@@ -75,8 +146,14 @@ export function normalizeData(raw: unknown): AppData | null {
   arr(raw.topics).forEach((r, i) => {
     if (!isObj(r) || !str(r.title).trim() || !subjectIds.has(str(r.subjectId))) return;
     const completed = bool(r.completed);
+    const id = uniqueId(r.id, topicIds, 't-');
+    const checklistItems: ChecklistItem[] = arr(r.checklistItems).flatMap((item, index) =>
+      isObj(item) && str(item.title).trim()
+        ? [{ id: str(item.id, `${id}-check-${index + 1}`), title: str(item.title).trim(), completed: bool(item.completed) }]
+        : [],
+    );
     topics.push({
-      id: uniqueId(r.id, topicIds, 't-'),
+      id,
       subjectId: str(r.subjectId),
       module: str(r.module),
       title: str(r.title).trim(),
@@ -85,6 +162,7 @@ export function normalizeData(raw: unknown): AppData | null {
       week: intOrNull(r.week),
       objectives: strArr(r.objectives),
       subtopics: strArr(r.subtopics),
+      checklistItems,
       toolIds: strArr(r.toolIds).filter((id) => toolIds.has(id)),
       exercises: strArr(r.exercises),
       assignments: strArr(r.assignments),
@@ -164,6 +242,14 @@ export function loadData(): LoadResult {
     if (isObj(parsed) && parsed.version !== DATA_VERSION) {
       const settings = isObj(parsed.settings) ? parsed.settings : {};
       const startDate = dateOr(settings.roadmapStartDate, todayStr());
+      const previous = normalizeData(parsed);
+      if (previous && parsed.version === DATA_VERSION - 1) {
+        return {
+          data: refreshSeedData(previous, startDate),
+          warning: 'The roadmap was updated to the new 365-day learning plan. Your progress and custom items were kept.',
+          fresh: false,
+        };
+      }
       return {
         data: createSeedData(startDate),
         warning: 'The roadmap was updated to the new 365-day learning plan. Your existing start date was kept.',
