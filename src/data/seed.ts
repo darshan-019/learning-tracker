@@ -1,0 +1,140 @@
+import type { AppData, Subject, Tool, Topic } from '../types';
+import { addDays, todayStr, weekOfDay } from '../utils/dates';
+import { MAIN_TRACK_ORDER, SEED_SUBJECTS, type SeedSubject } from './seedBank';
+import { SEED_TOOLS } from './toolCatalog';
+
+export const DATA_VERSION = 1;
+const YEAR_DAYS = 365;
+
+/** "A, B and C" or "Heading: A, B and C" -> ["A","B","C"]; titles that aren't lists return []. */
+export function splitSubtopics(title: string): string[] {
+  const colon = title.indexOf(':');
+  const list = colon >= 0 ? title.slice(colon + 1) : title;
+  if (!list.includes(',') && colon < 0) return [];
+  const parts = list
+    .split(/,\s*|\s+and\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length >= 2 ? parts : [];
+}
+
+function matchTools(title: string, base: string[]): string[] {
+  const t = title.toLowerCase();
+  const ids = new Set(base);
+  for (const tool of SEED_TOOLS) if (tool.kw.some((k) => t.includes(k))) ids.add(tool.id);
+  return [...ids];
+}
+
+/** Assigns a roadmap day to each topic: main subjects run one topic per day in sequence; DSA/English are spread across the year. */
+function assignDays(): Map<string, number> {
+  const days = new Map<string, number>();
+  let day = 0;
+  for (const id of MAIN_TRACK_ORDER) {
+    const s = SEED_SUBJECTS.find((x) => x.id === id);
+    if (!s) continue;
+    s.modules.forEach(([, titles], m) =>
+      titles.forEach((_, i) => {
+        day += 1;
+        days.set(`${s.id}:${m}:${i}`, Math.min(day, YEAR_DAYS));
+      }),
+    );
+  }
+  for (const s of SEED_SUBJECTS.filter((x) => x.track === 'parallel')) {
+    const keys: string[] = [];
+    s.modules.forEach(([, titles], m) => titles.forEach((_, i) => keys.push(`${s.id}:${m}:${i}`)));
+    keys.forEach((k, idx) => {
+      const d = keys.length === 1 ? 1 : Math.round(1 + (idx * (YEAR_DAYS - 1)) / (keys.length - 1));
+      days.set(k, d);
+    });
+  }
+  return days;
+}
+
+function buildSubject(
+  s: SeedSubject,
+  days: Map<string, number>,
+  startDate: string,
+  createdAt: string,
+): { subject: Subject; topics: Topic[] } {
+  const topics: Topic[] = [];
+  let order = 0;
+  s.modules.forEach(([module, titles], m) => {
+    titles.forEach((title, i) => {
+      order += 1;
+      const isProject = /^project:/i.test(title);
+      const projectName = title.replace(/^project:\s*/i, '');
+      const day = days.get(`${s.id}:${m}:${i}`) ?? null;
+      topics.push({
+        id: `${s.id}-${order}`,
+        subjectId: s.id,
+        module,
+        title,
+        description: `${module}: ${title}`,
+        day,
+        week: day ? weekOfDay(day) : null,
+        objectives: isProject
+          ? ['Define the problem and collect or choose a dataset/spec', 'Build the solution end to end', 'Document it and publish it on GitHub']
+          : [`Understand ${title}`, 'Explain it in your own words'],
+        subtopics: isProject ? [] : splitSubtopics(title),
+        toolIds: matchTools(title, s.baseTools),
+        exercises: isProject ? [] : [`Practise: ${title} (write the code or solution yourself)`],
+        assignments: [],
+        projects: isProject ? [projectName] : [],
+        estimatedHours: isProject ? s.hoursPerTopic * 2 : s.hoursPerTopic,
+        completed: false,
+        completedAt: null,
+        notes: '',
+        order,
+      });
+    });
+  });
+  const dayList = topics.map((t) => t.day ?? 1);
+  const first = Math.min(...dayList);
+  const last = Math.max(...dayList);
+  return {
+    subject: {
+      id: s.id,
+      name: s.name,
+      description: s.description,
+      category: s.category,
+      startDate: addDays(startDate, first - 1),
+      targetDate: addDays(startDate, last - 1),
+      createdAt,
+    },
+    topics,
+  };
+}
+
+export function createSeedData(startDate: string = todayStr()): AppData {
+  const days = assignDays();
+  const createdAt = new Date().toISOString();
+  const subjects: Subject[] = [];
+  const topics: Topic[] = [];
+  for (const s of SEED_SUBJECTS) {
+    const built = buildSubject(s, days, startDate, createdAt);
+    subjects.push(built.subject);
+    topics.push(...built.topics);
+  }
+  const tools: Tool[] = SEED_TOOLS.map(({ kw: _kw, ...t }) => t);
+  return {
+    version: DATA_VERSION,
+    subjects,
+    topics,
+    tools,
+    dayTasks: [],
+    logs: [],
+    settings: { theme: 'light', roadmapStartDate: startDate },
+  };
+}
+
+export function createEmptyData(): AppData {
+  return {
+    version: DATA_VERSION,
+    subjects: [],
+    topics: [],
+    tools: [],
+    dayTasks: [],
+    logs: [],
+    settings: { theme: 'light', roadmapStartDate: todayStr() },
+  };
+}
