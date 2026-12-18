@@ -1,0 +1,1548 @@
+# **Complete 365-Day Roadmap: Data Analytics → Data Science → AI/ML → AI Engineer**
+
+Your goal is to develop strong skills in programming, data analytics, mathematics, machine learning, deep learning, Generative AI, Agentic AI, and software development.
+
+I recommend a 12-month roadmap with **52 weeks of structured learning and one final review day**.
+
+This roadmap includes:
+
+- Every important topic and subtopic.
+- Theory and mathematical concepts.
+- Coding practice.
+- Practical assignments.
+- Projects.
+- Tools and libraries.
+- Deployment and portfolio development.
+
+You have already completed C++, Python, OOP, MySQL, NumPy, Pandas, Matplotlib, Seaborn, Django, and REST APIs. We will build on those foundations rather than starting from zero.
+
+## **1. Complete roadmap overview**
+
+# **365 days**
+
+12 learning phases · 52 weeks · 1 final review day
+
+**01**
+
+**Data Analytics**
+
+Weeks 1–5
+
+**02**
+
+**Excel and Power BI**
+
+Weeks 6–9
+
+**03**
+
+**Mathematics and Statistics**
+
+Weeks 10–14
+
+**04**
+
+**Machine Learning**
+
+Weeks 15–22
+
+**05**
+
+**Deep Learning**
+
+Weeks 23–28
+
+**06**
+
+**Computer Vision**
+
+Weeks 29–31
+
+**07**
+
+**NLP**
+
+Weeks 32–35
+
+**08**
+
+**Generative AI and LLM**
+
+Weeks 36–40
+
+**09**
+
+**AI Agents and Agentic AI**
+
+Weeks 41–44
+
+**10**
+
+**Development and DevOps**
+
+Weeks 45–49
+
+**11**
+
+**Advanced Projects**
+
+Weeks 50–51
+
+**12**
+
+**Revision and Portfolio**
+
+Week 52 + Day 365
+
+# **2. Phase 1 — Data Analytics**
+
+Weeks 1–5
+
+**Objective:** Become confident in cleaning, exploring, analyzing, and interpreting real-world datasets.
+
+## **Week 1 — Data Cleaning**
+
+- Understanding datasets and data structures
+- Structured vs unstructured data
+- Data types: numerical, categorical, datetime, Boolean
+- Data quality and data integrity
+- Missing values
+- Duplicate records
+- Incorrect data types
+- Inconsistent values
+- Outlier identification
+- Data standardization
+- Data normalization
+- String cleaning
+- Date and time cleaning
+- Data validation
+- Handling null values
+- Data transformation
+- Data preprocessing pipelines
+
+**Python practical:**
+
+- Pandas `isnull()`, `notnull()`
+- `dropna()`, `fillna()`
+- `duplicated()`, `drop_duplicates()`
+- `astype()`, `replace()`
+- `apply()`, `map()`
+- `str.strip()`, `str.lower()`
+- `to_datetime()`
+- `groupby()`, `merge()`
+
+Assignment: Clean a messy sales dataset.
+
+## **Week 2 — Exploratory Data Analysis (EDA)**
+
+- Introduction to EDA
+- Univariate analysis
+- Bivariate analysis
+- Multivariate analysis
+- Numerical analysis
+- Categorical analysis
+- Distribution analysis
+- Correlation analysis
+- Outlier detection
+- Skewness and kurtosis
+- Frequency distribution
+- Cross-tabulation
+- Descriptive summaries
+- Data visualization
+- Business insights from datasets
+
+**Libraries:**
+
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+
+Assignment: Perform complete EDA on a customer dataset.
+
+## **Week 3 — Data Analysis**
+
+- Data collection
+- Data extraction
+- Data integration
+- Data transformation
+- Data aggregation
+- Filtering and sorting
+- Conditional analysis
+- Group-based analysis
+- Time-series analysis
+- Trend analysis
+- Cohort analysis
+- Customer segmentation
+- KPI calculation
+- Business metrics
+- Revenue analysis
+- Profit and loss analysis
+- Customer retention
+- Customer churn
+- Data storytelling
+- Insight generation
+- Business recommendations
+
+## **Week 4 — SQL for Data Analysis**
+
+You have completed MySQL basics. Now study advanced SQL.
+
+- Database architecture
+- Advanced SELECT queries
+- WHERE, HAVING
+- ORDER BY, LIMIT
+- GROUP BY
+- Aggregate functions
+- String functions
+- Date and time functions
+- CASE statements
+- Subqueries
+- Correlated subqueries
+- INNER JOIN
+- LEFT JOIN
+- RIGHT JOIN
+- CROSS JOIN
+- Self JOIN
+- UNION and UNION ALL
+- Common Table Expressions (CTE)
+- Recursive CTE
+- Window functions
+- ROW_NUMBER()
+- RANK() and DENSE_RANK()
+- LEAD() and LAG()
+- PARTITION BY
+- Views
+- Stored procedures
+- Triggers
+- Indexing
+- Query optimization
+- Transactions
+- ACID properties
+
+**Projects:** Sales database analysis and employee performance analysis.
+
+## **Week 5 — Data Analytics Projects**
+
+Build these projects from raw data to final business recommendations.
+
+1. E-commerce sales analysis.
+2. Customer churn analysis.
+3. HR employee analysis.
+4. Financial sales analysis.
+5. Retail store performance analysis.
+
+Every project should contain:
+
+- Problem statement
+- Dataset collection
+- Data cleaning
+- SQL analysis
+- Python analysis
+- EDA
+- Visualization
+- Business insights
+- Final report
+- GitHub documentation
+
+# **3. Phase 2 — Excel and Power BI**
+
+Weeks 6–9
+
+## **Week 6 — Microsoft Excel Fundamentals**
+
+- Workbook and worksheet
+- Rows, columns, cells
+- Data formatting
+- Number formatting
+- Conditional formatting
+- Sorting and filtering
+- Remove duplicates
+- Data validation
+- Text to columns
+- Flash Fill
+- Freeze panes
+- Find and replace
+- Basic formulas
+- Relative and absolute references
+
+**Formulas:**
+
+- SUM, AVERAGE, COUNT
+- COUNTA, COUNTBLANK
+- MAX, MIN
+- IF, IFS
+- AND, OR
+- SUMIF, SUMIFS
+- COUNTIF, COUNTIFS
+- AVERAGEIF, AVERAGEIFS
+
+## **Week 7 — Advanced Excel**
+
+- VLOOKUP
+- HLOOKUP
+- XLOOKUP
+- INDEX and MATCH
+- FILTER
+- SORT
+- UNIQUE
+- IFERROR
+- LEFT, RIGHT, MID
+- LEN, TRIM
+- CONCAT, TEXTJOIN
+- DATE, DAY, MONTH, YEAR
+- EOMONTH
+- TODAY, NOW
+- Pivot Tables
+- Pivot Charts
+- Slicers
+- Dynamic dashboards
+- Power Query
+- Data cleaning using Power Query
+
+Project: Complete Excel Sales Dashboard.
+
+## **Week 8 — Power BI Fundamentals**
+
+- Introduction to Power BI
+- Power BI Desktop
+- Power BI Service
+- Power BI architecture
+- Data sources
+- Import vs DirectQuery
+- Data loading
+- Power Query Editor
+- Data cleaning
+- Data transformation
+- Data types
+- Data modeling
+- Relationships
+- Cardinality
+- Star schema
+- Snowflake schema
+- Fact tables
+- Dimension tables
+- Date tables
+
+## **Week 9 — Advanced Power BI**
+
+- DAX fundamentals
+- Calculated columns
+- Measures
+- Row context
+- Filter context
+- CALCULATE
+- SUMX
+- COUNTX
+- RELATED
+- ALL
+- ALLEXCEPT
+- FILTER
+- Time intelligence
+- YTD, MTD, QTD
+- Dashboard design
+- Drill-through
+- Tooltips
+- Bookmarks
+- Row-Level Security (RLS)
+- Power BI Service
+- Scheduled refresh
+- Dashboard publishing
+- Performance optimization
+
+Projects:
+
+1. Sales performance dashboard.
+2. HR analytics dashboard.
+3. Financial dashboard.
+
+# **4. Phase 3 — Mathematics and Statistics**
+
+Weeks 10–14
+
+This phase is extremely important. Machine learning depends heavily on mathematics and statistics.
+
+## **Week 10 — Basic Mathematics**
+
+- Number systems
+- Fractions
+- Percentages
+- Ratios and proportions
+- Exponents
+- Logarithms
+- Algebra
+- Linear equations
+- Quadratic equations
+- Functions
+- Graphs
+- Summations
+- Sequences and series
+
+## **Week 11 — Linear Algebra**
+
+- Scalars
+- Vectors
+- Matrices
+- Matrix operations
+- Matrix addition
+- Matrix multiplication
+- Matrix transpose
+- Determinants
+- Inverse matrices
+- Identity matrices
+- Rank of matrices
+- Linear independence
+- Vector spaces
+- Eigenvalues
+- Eigenvectors
+- Dot product
+- Cross product
+- Norms
+- Orthogonality
+- Singular Value Decomposition (SVD)
+- Principal Component Analysis (PCA) mathematical foundation
+
+## **Week 12 — Calculus**
+
+- Limits
+- Continuity
+- Differentiation
+- Derivatives
+- Partial derivatives
+- Chain rule
+- Product rule
+- Quotient rule
+- Integration
+- Definite integration
+- Indefinite integration
+- Gradients
+- Gradient descent
+- Local and global minima
+- Optimization
+- Multivariable calculus
+
+## **Week 13 — Probability**
+
+- Basic probability
+- Sample spaces
+- Events
+- Conditional probability
+- Independent events
+- Dependent events
+- Bayes' theorem
+- Random variables
+- Discrete random variables
+- Continuous random variables
+- Probability mass functions
+- Probability density functions
+- Cumulative distribution functions
+- Joint probability
+- Expected value
+- Variance
+- Standard deviation
+
+**Probability distributions:**
+
+- Bernoulli
+- Binomial
+- Poisson
+- Uniform
+- Normal (Gaussian)
+- Exponential
+- Geometric
+- Chi-square
+- Student's t-distribution
+- F-distribution
+
+## **Week 14 — Statistics**
+
+- Population and sample
+- Sampling methods
+- Mean, median, mode
+- Variance and standard deviation
+- Quartiles and percentiles
+- Interquartile range
+- Skewness
+- Kurtosis
+- Covariance
+- Correlation
+- Pearson correlation
+- Spearman correlation
+- Central Limit Theorem
+- Sampling distribution
+- Confidence intervals
+- Hypothesis testing
+- Null and alternative hypotheses
+- P-value
+- Significance level
+- Type I and Type II errors
+- Z-test
+- T-test
+- Chi-square test
+- ANOVA
+- A/B testing
+- Statistical inference
+
+**Practical:** Implement statistical concepts using Python, NumPy, Pandas, SciPy, and Statsmodels.
+
+# **5. Phase 4 — Machine Learning**
+
+Weeks 15–22
+
+## **Week 15 — ML Fundamentals**
+
+- What is Machine Learning?
+- AI vs ML vs DL
+- Types of machine learning
+- Supervised learning
+- Unsupervised learning
+- Semi-supervised learning
+- Reinforcement learning
+- Training datasets
+- Validation datasets
+- Testing datasets
+- Features and labels
+- Model training
+- Model prediction
+- Model evaluation
+- Underfitting
+- Overfitting
+- Bias-variance tradeoff
+- Generalization
+- Cross-validation
+
+## **Week 16 — Data Preprocessing and Feature Engineering**
+
+- Data preprocessing
+- Missing value handling
+- Categorical encoding
+- Label encoding
+- One-hot encoding
+- Ordinal encoding
+- Feature scaling
+- Standardization
+- Normalization
+- MinMaxScaler
+- RobustScaler
+- Outlier handling
+- Feature selection
+- Feature extraction
+- Feature engineering
+- Dimensionality reduction
+- PCA
+- Train-test split
+- Data leakage
+- Imbalanced datasets
+- SMOTE
+- Pipeline and ColumnTransformer
+
+## **Week 17 — Regression Algorithms**
+
+- Simple Linear Regression
+- Multiple Linear Regression
+- Polynomial Regression
+- Ridge Regression
+- Lasso Regression
+- ElasticNet Regression
+- Decision Tree Regression
+- Random Forest Regression
+- Gradient Boosting Regression
+- XGBoost
+- LightGBM
+- CatBoost
+
+**Evaluation:**
+
+- MAE
+- MSE
+- RMSE
+- R² Score
+- Adjusted R²
+
+## **Week 18 — Classification Algorithms**
+
+- Logistic Regression
+- K-Nearest Neighbors
+- Decision Tree Classifier
+- Random Forest Classifier
+- Support Vector Machine
+- Naive Bayes
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+
+**Evaluation:**
+
+- Confusion Matrix
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC Curve
+- AUC
+- Precision-Recall Curve
+- Classification threshold
+
+## **Week 19 — Unsupervised Learning**
+
+- Clustering fundamentals
+- K-Means
+- Hierarchical Clustering
+- DBSCAN
+- Gaussian Mixture Models
+- Mean Shift
+- Agglomerative Clustering
+- Elbow Method
+- Silhouette Score
+- Cluster evaluation
+- Association Rule Learning
+- Apriori Algorithm
+- FP-Growth
+- Market Basket Analysis
+
+## **Week 20 — Advanced Machine Learning**
+
+- Ensemble learning
+- Bagging
+- Boosting
+- Stacking
+- Voting classifiers
+- Hyperparameter tuning
+- GridSearchCV
+- RandomizedSearchCV
+- Bayesian optimization
+- Feature importance
+- SHAP
+- LIME
+- Model interpretability
+- Model calibration
+- Class imbalance
+- Anomaly detection
+- Isolation Forest
+- One-Class SVM
+
+## **Week 21 — Time Series Machine Learning**
+
+- Time series fundamentals
+- Trend
+- Seasonality
+- Cyclic patterns
+- Stationarity
+- Autocorrelation
+- Moving averages
+- Exponential smoothing
+- AR
+- MA
+- ARMA
+- ARIMA
+- SARIMA
+- Prophet
+- Time series validation
+- Forecast evaluation
+
+## **Week 22 — Machine Learning Projects**
+
+Build:
+
+1. House price prediction.
+2. Customer churn prediction.
+3. Credit risk classification.
+4. Customer segmentation.
+5. Sales forecasting.
+
+Learn to save models, build prediction APIs, and deploy a trained model.
+
+**Main tools:** Scikit-learn, XGBoost, LightGBM, CatBoost, SciPy, Statsmodels.
+
+# **6. Phase 5 — Deep Learning**
+
+Weeks 23–28
+
+## **Week 23 — Neural Network Fundamentals**
+
+- Introduction to Deep Learning
+- Biological neurons
+- Artificial neurons
+- Perceptron
+- Neural network architecture
+- Input layer
+- Hidden layer
+- Output layer
+- Weights and biases
+- Forward propagation
+- Loss functions
+- Backpropagation
+- Gradient descent
+- Learning rate
+- Epochs
+- Batch size
+- Optimizers
+
+## **Week 24 — Neural Network Mathematics**
+
+- Activation functions
+- Sigmoid
+- Tanh
+- ReLU
+- Leaky ReLU
+- Softmax
+- Linear activation
+- Binary cross-entropy
+- Categorical cross-entropy
+- Mean squared error
+- Gradient calculation
+- Chain rule in neural networks
+- Weight initialization
+- Xavier initialization
+- He initialization
+- Batch normalization
+- Dropout
+- Regularization
+
+## **Week 25 — TensorFlow and Keras**
+
+- Tensor fundamentals
+- Tensor operations
+- TensorFlow architecture
+- Keras API
+- Sequential models
+- Functional API
+- Model compilation
+- Model training
+- Model evaluation
+- Model prediction
+- Callbacks
+- Early stopping
+- Model checkpoints
+- Learning rate scheduling
+- Saving and loading models
+- TensorBoard
+
+## **Week 26 — PyTorch**
+
+- PyTorch fundamentals
+- Tensors
+- Tensor operations
+- Autograd
+- Computational graphs
+- GPU and CUDA basics
+- Dataset and DataLoader
+- Transformations
+- Building neural networks
+- Training loops
+- Loss functions
+- Optimizers
+- Backpropagation
+- Model evaluation
+- Model saving and loading
+
+## **Week 27 — Advanced Deep Learning**
+
+- Convolutional Neural Networks
+- CNN architecture
+- Convolution
+- Filters and kernels
+- Padding
+- Stride
+- Pooling
+- Max pooling
+- Average pooling
+- Flattening
+- Fully connected layers
+- Image classification
+- Data augmentation
+- Transfer learning
+- Fine-tuning
+- ResNet
+- VGG
+- MobileNet
+- EfficientNet
+
+## **Week 28 — Sequence Models**
+
+- Recurrent Neural Networks
+- RNN architecture
+- Vanishing gradients
+- Exploding gradients
+- LSTM
+- GRU
+- Bidirectional RNN
+- Sequence-to-sequence models
+- Attention mechanism
+- Encoder-decoder architecture
+- Introduction to Transformers
+
+Projects:
+
+- Handwritten digit recognition.
+- Image classification.
+- Sentiment classification using deep learning.
+
+# **7. Phase 6 — Computer Vision and Object Detection**
+
+Weeks 29–31
+
+This phase is especially useful for your ingredient detection project.
+
+## **Week 29 — Computer Vision Fundamentals**
+
+- What is Computer Vision?
+- Digital image fundamentals
+- Pixels
+- Image resolution
+- RGB, BGR, HSV
+- Grayscale images
+- Image channels
+- Image preprocessing
+- Image resizing
+- Cropping
+- Rotation
+- Flipping
+- Image normalization
+- Image augmentation
+- OpenCV fundamentals
+- Image thresholding
+- Edge detection
+- Contours
+- Morphological operations
+- Image segmentation
+
+## **Week 30 — Object Detection**
+
+- Image classification vs object detection
+- Object localization
+- Bounding boxes
+- IoU (Intersection over Union)
+- Non-Maximum Suppression
+- Anchor boxes
+- Object detection metrics
+- Precision and recall
+- Mean Average Precision (mAP)
+- Two-stage detectors
+- R-CNN
+- Fast R-CNN
+- Faster R-CNN
+- Single-stage detectors
+- SSD
+- YOLO architecture
+- YOLO training and inference
+- Dataset annotation
+- Data augmentation
+- Train/validation/test splits
+
+## **Week 31 — Advanced Computer Vision**
+
+- YOLO model families
+- YOLO11 architecture and workflow
+- Object detection training
+- Custom dataset preparation
+- Label formats
+- Model configuration
+- Hyperparameter tuning
+- Model validation
+- Confusion matrix
+- mAP50
+- mAP50-95
+- Model export
+- ONNX
+- Inference optimization
+- Real-time detection
+- Model deployment using APIs
+
+**Projects:**
+
+1. Fruit detection.
+2. Vegetable detection.
+3. Ingredient detection using YOLO11.
+4. Real-time object detection.
+
+# **8. Phase 7 — Natural Language Processing (NLP)**
+
+Weeks 32–35
+
+## **Week 32 — NLP Fundamentals**
+
+- Introduction to NLP
+- Text data fundamentals
+- Text preprocessing
+- Lowercase conversion
+- Tokenization
+- Sentence tokenization
+- Word tokenization
+- Stopword removal
+- Punctuation removal
+- Stemming
+- Lemmatization
+- Regular expressions
+- N-grams
+- Bag of Words
+- TF-IDF
+- Text normalization
+
+## **Week 33 — Text Representation**
+
+- Word embeddings
+- Word2Vec
+- CBOW
+- Skip-gram
+- GloVe
+- FastText
+- Document embeddings
+- Semantic similarity
+- Cosine similarity
+- Text vectorization
+- Named Entity Recognition
+- Part-of-speech tagging
+- Dependency parsing
+
+## **Week 34 — NLP Applications**
+
+- Text classification
+- Sentiment analysis
+- Spam detection
+- Topic modeling
+- Latent Dirichlet Allocation
+- Text summarization
+- Machine translation
+- Question answering
+- Information extraction
+- Text generation
+- Language modeling
+
+## **Week 35 — Transformers**
+
+- Attention mechanism
+- Self-attention
+- Multi-head attention
+- Positional encoding
+- Encoder
+- Decoder
+- Transformer architecture
+- BERT
+- GPT architecture
+- T5
+- Hugging Face Transformers
+- Tokenizers
+- Pretrained models
+- Fine-tuning
+- Inference pipelines
+
+Projects:
+
+- Sentiment analysis.
+- Spam email detection.
+- News classification.
+- Text summarization.
+
+# **9. Phase 8 — Generative AI and LLM**
+
+Weeks 36–40
+
+## **Week 36 — Generative AI Fundamentals**
+
+- What is Generative AI?
+- Discriminative vs generative models
+- Generative AI architecture
+- LLM fundamentals
+- Tokens
+- Tokenization
+- Vocabulary
+- Context windows
+- Parameters
+- Model weights
+- Pretraining
+- Post-training
+- Inference
+- Temperature
+- Top-K sampling
+- Top-P sampling
+- Hallucinations
+- Model limitations
+
+## **Week 37 — Prompt Engineering**
+
+- What is prompt engineering?
+- Zero-shot prompting
+- One-shot prompting
+- Few-shot prompting
+- Chain-of-thought concepts
+- Role prompting
+- Context prompting
+- Instruction prompting
+- Structured output
+- JSON output
+- Prompt templates
+- Prompt chaining
+- System and user instructions
+- Prompt evaluation
+- Prompt optimization
+- Guardrails
+
+## **Week 38 — LLM Development**
+
+- OpenAI API concepts
+- Other LLM providers
+- API authentication
+- API requests
+- Chat completions
+- Streaming responses
+- Structured responses
+- Function calling
+- Tool calling
+- Multimodal LLMs
+- Vision models
+- Audio models
+- Embeddings APIs
+- Error handling
+- Rate limits
+- Cost optimization
+
+## **Week 39 — RAG (Retrieval-Augmented Generation)**
+
+- What is RAG?
+- RAG architecture
+- Documents
+- Document loaders
+- Text extraction
+- Text chunking
+- Chunk size
+- Chunk overlap
+- Embedding models
+- Vector embeddings
+- Vector similarity
+- Vector databases
+- FAISS
+- ChromaDB
+- Pinecone
+- Weaviate
+- Qdrant
+- Retrieval
+- Reranking
+- Context injection
+- Response generation
+- RAG evaluation
+- Retrieval precision and recall
+
+## **Week 40 — Fine-tuning and Advanced LLM**
+
+- Pretraining vs fine-tuning
+- Supervised fine-tuning
+- Instruction tuning
+- LoRA
+- QLoRA
+- PEFT
+- Quantization
+- Model compression
+- Open-source LLMs
+- Model deployment
+- LLM evaluation
+- LLM benchmarking
+- Hallucination evaluation
+- Responsible AI
+- LLM security
+- Prompt injection
+- Data privacy
+
+Projects:
+
+1. PDF question-answering chatbot.
+2. College knowledge assistant.
+3. Personal document assistant.
+4. RAG-based research assistant.
+
+# **10. Phase 9 — AI Agents and Agentic AI**
+
+Weeks 41–44
+
+## **Week 41 — AI Agent Fundamentals**
+
+- What is an AI agent?
+- AI agent vs chatbot
+- AI agent vs LLM
+- Agent architecture
+- Agent components
+- Planning
+- Reasoning
+- Acting
+- Observation
+- Feedback loops
+- Goals and tasks
+- Agent memory
+- Short-term memory
+- Long-term memory
+- Tool usage
+- Function calling
+- Decision-making
+- Agent workflows
+
+## **Week 42 — Agent Development**
+
+- LangChain fundamentals
+- LangChain architecture
+- Models
+- Prompts
+- Output parsers
+- Chains
+- Tools
+- Tool calling
+- Agents
+- Agent executors
+- Memory
+- Document loaders
+- Retrievers
+- LangChain integrations
+- Error handling
+
+## **Week 43 — Advanced Agentic AI**
+
+- LangGraph fundamentals
+- Graph-based workflows
+- Nodes
+- Edges
+- State
+- Conditional routing
+- Checkpointing
+- Human-in-the-loop
+- Agent planning
+- Multi-step reasoning
+- Agent memory
+- Agent state management
+- Agent collaboration
+- Multi-agent systems
+- Supervisor agents
+- Worker agents
+- Agent evaluation
+- Agent observability
+- Agent safety
+
+## **Week 44 — Agentic AI Applications**
+
+- Autonomous research agents
+- Coding agents
+- Data analysis agents
+- Customer support agents
+- Browser automation agents
+- Multi-agent collaboration
+- API-integrated agents
+- Database-integrated agents
+- Agent tool permissions
+- Workflow automation
+- Agent reliability
+- Monitoring and logging
+
+Projects:
+
+1. AI research agent.
+2. SQL data analyst agent.
+3. Multi-agent customer support system.
+4. Personal AI assistant.
+
+# **11. Phase 10 — Development and DevOps**
+
+Weeks 45–49
+
+You already know Python, Django and REST APIs. Here you will learn how to build production-ready AI applications.
+
+## **Week 45 — Backend Development Advanced**
+
+- Advanced Python
+- Python decorators
+- Generators
+- Iterators
+- Context managers
+- Exception handling
+- Logging
+- Multithreading
+- Multiprocessing
+- Asynchronous programming
+- Async and Await
+- Type hints
+- Virtual environments
+- Package management
+- Environment variables
+- API authentication
+- JWT authentication
+- API authorization
+- API validation
+- API pagination
+- API filtering
+- API documentation
+- Django REST Framework advanced
+- FastAPI fundamentals
+- Pydantic
+- Middleware
+
+## **Week 46 — Database and Backend Infrastructure**
+
+- Database architecture
+- Advanced SQL
+- PostgreSQL
+- MongoDB
+- Database normalization
+- Database indexing
+- Query optimization
+- Database transactions
+- Connection pooling
+- ORM
+- Django ORM
+- SQLAlchemy
+- Redis fundamentals
+- Caching
+- Session management
+- Background tasks
+- Celery
+- Message queues
+- RabbitMQ
+- API rate limiting
+
+## **Week 47 — Git, Linux and Docker**
+
+**Git and GitHub**
+
+- Git fundamentals
+- Repository management
+- Branching
+- Merging
+- Rebasing
+- Pull requests
+- Conflict resolution
+- Git workflows
+- GitHub Actions introduction
+
+**Linux**
+
+- Linux architecture
+- File system
+- Directory management
+- File permissions
+- User management
+- Process management
+- Shell commands
+- Bash scripting
+- Environment variables
+- Networking commands
+
+**Docker**
+
+- Containers
+- Images
+- Docker architecture
+- Dockerfile
+- Docker Compose
+- Volumes
+- Networks
+- Container registries
+- Dockerizing Django applications
+- Dockerizing ML applications
+
+## **Week 48 — DevOps and CI/CD**
+
+- DevOps fundamentals
+- Software Development Life Cycle
+- Agile and Scrum
+- CI/CD concepts
+- Continuous Integration
+- Continuous Delivery
+- Continuous Deployment
+- GitHub Actions
+- Automated testing
+- Build pipelines
+- Deployment pipelines
+- Environment management
+- Secrets management
+- Monitoring
+- Logging
+- Application health checks
+- Infrastructure fundamentals
+- Kubernetes introduction
+- Pods
+- Deployments
+- Services
+- ConfigMaps
+- Secrets
+- Container orchestration
+
+## **Week 49 — Cloud and Deployment**
+
+- Cloud computing
+- IaaS, PaaS, SaaS
+- Cloud architecture
+- AWS fundamentals
+- EC2
+- S3
+- IAM
+- RDS
+- Lambda
+- Cloud deployment
+- Domain and DNS
+- HTTPS and SSL
+- Nginx
+- Reverse proxy
+- Gunicorn
+- Application deployment
+- Database deployment
+- Monitoring and backups
+- Model serving
+- MLflow fundamentals
+- Model versioning
+- Model monitoring
+- Basic MLOps
+- Model retraining workflows
+
+**Practical deployment:** Deploy a Django REST API, a machine learning model, and a React frontend.
+
+# **12. Phase 11 — Advanced Projects**
+
+Weeks 50–51
+
+This is where you combine all your learning.
+
+## **Week 50 — End-to-End Data Science Project**
+
+Build an end-to-end project with:
+
+1. Problem definition.
+2. Dataset collection.
+3. Data cleaning.
+4. EDA.
+5. Statistical analysis.
+6. Feature engineering.
+7. ML model training.
+8. Model evaluation.
+9. Model optimization.
+10. Model deployment.
+11. Backend API.
+12. Frontend integration.
+13. Docker.
+14. Documentation.
+
+Suggested project: Customer intelligence and sales prediction platform.
+
+## **Week 51 — End-to-End AI Project**
+
+Build an AI application containing:
+
+1. Frontend.
+2. Django or FastAPI backend.
+3. LLM integration.
+4. RAG.
+5. Vector database.
+6. AI agent.
+7. Tool calling.
+8. Database.
+9. Authentication if required.
+10. Docker.
+11. Cloud deployment.
+12. Monitoring.
+
+Suggested project: AI-powered research and data analysis assistant.
+
+# **13. Phase 12 — Revision and Portfolio**
+
+Week 52 + Day 365
+
+## **Week 52 — Revision**
+
+- Python revision
+- SQL revision
+- Excel revision
+- Power BI revision
+- Statistics revision
+- Machine Learning revision
+- Deep Learning revision
+- NLP revision
+- Generative AI revision
+- Agentic AI revision
+- Django and FastAPI revision
+- Docker and DevOps revision
+- Interview questions
+- Technical assessments
+- Project documentation
+- GitHub cleanup
+
+## **Day 365 — Final assessment**
+
+Your final assessment should include:
+
+- One Python coding assessment.
+- One SQL assessment.
+- One Excel/Power BI assessment.
+- One statistics assessment.
+- One ML model-building assessment.
+- One deep learning assessment.
+- One LLM/RAG assessment.
+- One AI agent development assessment.
+- One deployment assessment.
+- A complete portfolio review.
+
+# **14. Daily DSA roadmap**
+
+Keep your 12 AM–1 AM session for DSA throughout the year.
+
+| Period   | DSA topics                                |
+| -------- | ----------------------------------------- |
+| Month 1  | C++ revision, complexity, arrays, strings |
+| Month 2  | Searching, sorting, hashing               |
+| Month 3  | Two pointers, sliding window, prefix sum  |
+| Month 4  | Linked lists, stacks, queues              |
+| Month 5  | Recursion, backtracking                   |
+| Month 6  | Trees, binary trees, BST                  |
+| Month 7  | Heaps, priority queues                    |
+| Month 8  | Graphs, BFS, DFS                          |
+| Month 9  | Greedy algorithms                         |
+| Month 10 | Dynamic programming                       |
+| Month 11 | Advanced graphs, DP                       |
+| Month 12 | Revision, interview problems              |
+
+# **15. English speaking roadmap**
+
+Your 11 PM–12 AM session should include:
+
+| Month | English topics                       |
+| ----- | ------------------------------------ |
+| 1     | Grammar, tenses, basic sentences     |
+| 2     | Vocabulary, daily conversation       |
+| 3     | Self-introduction, speaking fluently |
+| 4     | Explaining technical concepts        |
+| 5     | Explaining projects                  |
+| 6     | Group discussions                    |
+| 7     | Interview questions                  |
+| 8     | Professional communication           |
+| 9     | Presentation skills                  |
+| 10    | Technical interviews                 |
+| 11    | Client communication                 |
+| 12    | Mock interviews and fluency          |
+
+# **16. Weekly study method**
+
+Use this same learning pattern every week.
+
+| Day       | What to do                       |
+| --------- | -------------------------------- |
+| Monday    | Learn topic 1 – theory           |
+| Tuesday   | Learn topic 2 – theory           |
+| Wednesday | Learn topic 3 – examples         |
+| Thursday  | Practical coding                 |
+| Friday    | Advanced concepts                |
+| Saturday  | Assignments and mini-project     |
+| Sunday    | Revision, test and GitHub update |
+
+### **Your daily study sessions**
+
+**5:30 PM – 8 PM**
+
+Learning
+
+- 60 minutes: Theory
+- 60 minutes: New concepts
+- 30 minutes: Notes and examples
+
+  **9 PM – 11 PM**
+
+  Practical
+- 60 minutes: Coding
+- 45 minutes: Exercises
+- 15 minutes: Revision
+
+  **11 PM – 12 AM**\
+  **English practice**
+
+  **12 AM – 1 AM**\
+  **DSA practice**
+
+Try to protect your seven hours of sleep. On demanding internship days, reduce study time rather than regularly sacrificing sleep.
+
+# **17. Tools you should learn**
+
+| Category        | Tools                              |
+| --------------- | ---------------------------------- |
+| Programming     | Python, C++, SQL                   |
+| Data Analytics  | NumPy, Pandas, Matplotlib, Seaborn |
+| Excel           | Microsoft Excel, Power Query       |
+| BI              | Power BI, DAX                      |
+| Statistics      | SciPy, Statsmodels                 |
+| ML              | Scikit-learn, XGBoost              |
+| Deep Learning   | TensorFlow, Keras, PyTorch         |
+| Computer Vision | OpenCV, YOLO11                     |
+| NLP             | NLTK, spaCy, Hugging Face          |
+| GenAI           | LLM APIs, LangChain                |
+| Agentic AI      | LangGraph, agent frameworks        |
+| Database        | MySQL, PostgreSQL, MongoDB, Redis  |
+| Backend         | Django, DRF, FastAPI               |
+| DevOps          | Git, Linux, Docker, GitHub Actions |
+| Cloud           | AWS                                |
+| MLOps           | MLflow                             |
+
+# **18. Your progress tracker**
+
+You can use this checklist to track your progress throughout the roadmap.
+
+**365-day roadmap**
+
+# **0%**
+
+0 of 12 phases completed
+
+**Data Analytics**
+
+Weeks 1–5
+
+**Excel and Power BI**
+
+Weeks 6–9
+
+**Mathematics and Statistics**
+
+Weeks 10–14
+
+**Machine Learning**
+
+Weeks 15–22
+
+**Deep Learning**
+
+Weeks 23–28
+
+**Computer Vision**
+
+Weeks 29–31
+
+**NLP**
+
+Weeks 32–35
+
+**Generative AI and LLM**
+
+Weeks 36–40
+
+**AI Agents and Agentic AI**
+
+Weeks 41–44
+
+**Development and DevOps**
+
+Weeks 45–49
+
+**Advanced Projects**
+
+Weeks 50–51
+
+**Revision and Portfolio**
+
+Weeks 52–365
+
+## **My recommendation**
+
+Don't try to become an expert in every subject in one year. Use this year to build strong foundations, practical skills, and real projects. Some advanced topics will require continued practice after the roadmap.
+
+Your most important priorities should be:
+
+1. Strong Python and SQL.
+2. Data Analytics and Power BI.
+3. Mathematics and Statistics.
+4. Machine Learning and Deep Learning.
+5. Generative AI and Agentic AI.
+6. Deployment and production-level development.
+
+**The final target:** Become capable of independently building a complete AI-powered application, from collecting data and training models to creating APIs, integrating AI agents, and deploying the application.

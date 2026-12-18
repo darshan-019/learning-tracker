@@ -1,9 +1,10 @@
 import type { AppData, Subject, Tool, Topic } from '../types';
 import { addDays, todayStr, weekOfDay } from '../utils/dates';
-import { MAIN_TRACK_ORDER, SEED_SUBJECTS, type SeedSubject } from './seedBank';
+import { SEED_SUBJECTS, type SeedSubject } from './seedBank';
 import { SEED_TOOLS } from './toolCatalog';
+import { parseRoadmapSeed } from './roadmapSeed';
 
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 3;
 const YEAR_DAYS = 365;
 
 /** "A, B and C" or "Heading: A, B and C" -> ["A","B","C"]; titles that aren't lists return []. */
@@ -26,20 +27,25 @@ function matchTools(title: string, base: string[]): string[] {
 }
 
 /** Assigns a roadmap day to each topic: main subjects run one topic per day in sequence; DSA/English are spread across the year. */
-function assignDays(): Map<string, number> {
+function assignDays(subjects: SeedSubject[] = SEED_SUBJECTS): Map<string, number> {
   const days = new Map<string, number>();
-  let day = 0;
-  for (const id of MAIN_TRACK_ORDER) {
-    const s = SEED_SUBJECTS.find((x) => x.id === id);
+  for (const s of subjects.filter((x) => x.track === 'main')) {
     if (!s) continue;
-    s.modules.forEach(([, titles], m) =>
-      titles.forEach((_, i) => {
-        day += 1;
-        days.set(`${s.id}:${m}:${i}`, Math.min(day, YEAR_DAYS));
-      }),
-    );
+    s.modules.forEach(([module, titles], m) => {
+      const weekMatch = module.match(/^Week (\d+)/);
+      if (weekMatch) {
+        const week = Number(weekMatch[1]);
+        const firstDay = (week - 1) * 7 + 1;
+        titles.forEach((_, i) => {
+          const offset = titles.length === 1 ? 0 : Math.floor((i * 7) / titles.length);
+          days.set(`${s.id}:${m}:${i}`, Math.min(firstDay + offset, YEAR_DAYS));
+        });
+      } else if (module.startsWith('Day 365')) {
+        titles.forEach((_, i) => days.set(`${s.id}:${m}:${i}`, YEAR_DAYS));
+      }
+    });
   }
-  for (const s of SEED_SUBJECTS.filter((x) => x.track === 'parallel')) {
+  for (const s of subjects.filter((x) => x.track === 'parallel')) {
     const keys: string[] = [];
     s.modules.forEach(([, titles], m) => titles.forEach((_, i) => keys.push(`${s.id}:${m}:${i}`)));
     keys.forEach((k, idx) => {
@@ -106,11 +112,13 @@ function buildSubject(
 }
 
 export function createSeedData(startDate: string = todayStr()): AppData {
-  const days = assignDays();
+  const roadmapSubjects = parseRoadmapSeed();
+  const subjectsToSeed = roadmapSubjects.length > 0 ? roadmapSubjects : SEED_SUBJECTS;
+  const days = assignDays(subjectsToSeed);
   const createdAt = new Date().toISOString();
   const subjects: Subject[] = [];
   const topics: Topic[] = [];
-  for (const s of SEED_SUBJECTS) {
+  for (const s of subjectsToSeed) {
     const built = buildSubject(s, days, startDate, createdAt);
     subjects.push(built.subject);
     topics.push(...built.topics);

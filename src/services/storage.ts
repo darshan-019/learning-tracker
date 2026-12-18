@@ -160,7 +160,17 @@ export function loadData(): LoadResult {
   if (raw === null) return { data: createSeedData(), warning: null, fresh: true };
 
   try {
-    const data = normalizeData(JSON.parse(raw));
+    const parsed = JSON.parse(raw);
+    if (isObj(parsed) && parsed.version !== DATA_VERSION) {
+      const settings = isObj(parsed.settings) ? parsed.settings : {};
+      const startDate = dateOr(settings.roadmapStartDate, todayStr());
+      return {
+        data: createSeedData(startDate),
+        warning: 'The roadmap was updated to the new 365-day learning plan. Your existing start date was kept.',
+        fresh: false,
+      };
+    }
+    const data = normalizeData(parsed);
     if (data) return { data, warning: null, fresh: false };
   } catch {
     /* fall through to recovery */

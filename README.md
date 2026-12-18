@@ -14,8 +14,9 @@ npm run preview    # serve the production build
 
 ## What's inside
 
-- 18 subjects / 373 topics prefilled from the Topic Bank PDF, scheduled across a 365-day roadmap
-  (main subjects: one topic per day in sequence; DSA and English are spread across the year as daily side-tracks).
+- A 365-day, 12-phase roadmap with 52 weeks, scheduled across Data Analytics, Excel/Power BI, mathematics,
+  machine learning, deep learning, computer vision, NLP, generative AI, agentic AI, development, projects,
+  revision and the final assessment. DSA and English are spread across the year as daily side-tracks.
 - Dashboard, My Subjects (+ subject detail with reorder/search/filter), Learning Roadmap (day/week view, your own daily tasks),
   Daily Tracker (schedule + study logs), Tools & Technologies (linked to topics), Progress Analytics, Settings.
 - Settings: roadmap start date (Day 1), dark mode, JSON export / import, reset to sample data, delete all data.
