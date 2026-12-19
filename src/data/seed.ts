@@ -4,7 +4,7 @@ import { SEED_SUBJECTS, type SeedSubject } from './seedBank';
 import { SEED_TOOLS } from './toolCatalog';
 import { parseRoadmapSeed } from './roadmapSeed';
 
-export const DATA_VERSION = 8;
+export const DATA_VERSION = 9;
 const YEAR_DAYS = 365;
 
 /** "A, B and C" or "Heading: A, B and C" -> ["A","B","C"]; titles that aren't lists return []. */
@@ -46,7 +46,7 @@ function assignDays(subjects: SeedSubject[] = SEED_SUBJECTS): Map<string, number
     });
   }
   for (const s of subjects.filter((x) => x.track === 'parallel')) {
-    if (s.id === 'dsa-cpp') {
+    if (s.id === 'dsa-cpp' || s.id === 'english') {
       const modules = s.modules.filter(([, titles]) => titles.length > 0);
       modules.forEach(([,], m) => {
         const d = modules.length === 1 ? 1 : Math.round(1 + (m * (YEAR_DAYS - 1)) / (modules.length - 1));
@@ -95,6 +95,39 @@ function buildSubject(
         })),
         toolIds: matchTools(title, s.baseTools),
         exercises: [`Practise: ${title} (write the code or solve problems yourself)`],
+        assignments: [],
+        projects: [],
+        estimatedHours: s.hoursPerTopic,
+        completed: false,
+        completedAt: null,
+        notes: '',
+        order,
+      });
+    });
+  } else if (s.id === 'english') {
+    s.modules.forEach(([module, subtopics], m) => {
+      if (subtopics.length === 0) return;
+      order += 1;
+      const title = module;
+      const dayMatch = module.match(/^Day (\d+)/);
+      const day = dayMatch ? Number(dayMatch[1]) : (days.get(`${s.id}:${m}:0`) ?? null);
+      topics.push({
+        id: `${s.id}-${order}`,
+        subjectId: s.id,
+        module: '30-Day English Roadmap',
+        title,
+        description: `30-day English roadmap: ${module}`,
+        day,
+        week: day ? weekOfDay(day) : null,
+        objectives: [`Understand ${title}`, 'Practise English through reading, writing, listening and speaking'],
+        subtopics,
+        checklistItems: subtopics.map((item, index) => ({
+          id: `${s.id}-${order}-subtopic-${index + 1}`,
+          title: item,
+          completed: false,
+        })),
+        toolIds: [],
+        exercises: ['Learn the topic', 'Write practice sentences', 'Speak and record the topic'],
         assignments: [],
         projects: [],
         estimatedHours: s.hoursPerTopic,

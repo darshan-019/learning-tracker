@@ -1761,22 +1761,239 @@ Keep your 12 AM–1 AM session for DSA throughout the year.
 
 # **15. English speaking roadmap**
 
-Your 11 PM–12 AM session should include:
+## **Week 1: English basics and sentence formation**
 
-| Month | English topics                       |
-| ----- | ------------------------------------ |
-| 1     | Grammar, tenses, basic sentences     |
-| 2     | Vocabulary, daily conversation       |
-| 3     | Self-introduction, speaking fluently |
-| 4     | Explaining technical concepts        |
-| 5     | Explaining projects                  |
-| 6     | Group discussions                    |
-| 7     | Interview questions                  |
-| 8     | Professional communication           |
-| 9     | Presentation skills                  |
-| 10    | Technical interviews                 |
-| 11    | Client communication                 |
-| 12    | Mock interviews and fluency          |
+### **Day 1: English alphabet, vowels, consonants and pronunciation**
+- English alphabet
+- Vowels
+- Consonants
+- Pronunciation
+- Write 10 practice sentences
+
+### **Day 2: Parts of speech**
+- Nouns
+- Pronouns
+- Adjectives
+- Verbs
+- Adverbs
+- Prepositions
+- Conjunctions
+- Interjections
+- Write 10 practice sentences
+
+### **Day 3: Nouns**
+- Types of nouns
+- Proper nouns
+- Common nouns
+- Singular nouns
+- Plural nouns
+- Write 10 practice sentences
+
+### **Day 4: Pronouns**
+- Personal pronouns
+- Demonstrative pronouns
+- Possessive pronouns
+- Relative pronouns
+- Pronoun usage
+- Write 10 practice sentences
+
+### **Day 5: Articles**
+- Article A
+- Article An
+- Article The
+- Article usage
+- Write 10 practice sentences
+
+### **Day 6: Adjectives and adverbs**
+- Adjectives
+- Types of adjectives
+- Adverbs
+- Types of adverbs
+- Write 10 practice sentences
+
+### **Day 7: Verbs**
+- Main verbs
+- Helping verbs
+- Action verbs
+- Linking verbs
+- Write 10 practice sentences
+
+## **Week 2: Grammar and sentence structure**
+
+### **Day 8: Is, Am, Are**
+- Use of is
+- Use of am
+- Use of are
+- Positive sentences
+- Negative sentences
+- Question sentences
+
+### **Day 9: Was, Were**
+- Use of was
+- Use of were
+- Positive sentences
+- Negative sentences
+- Question sentences
+
+### **Day 10: Has, Have, Had**
+- Use of has
+- Use of have
+- Use of had
+- Positive sentences
+- Negative sentences
+- Question sentences
+
+### **Day 11: Do, Does, Did**
+- Use of do
+- Use of does
+- Use of did
+- Positive sentences
+- Negative sentences
+- Question sentences
+
+### **Day 12: Can, Could, May, Might**
+- Use of can
+- Use of could
+- Use of may
+- Use of might
+- Positive, negative and question sentences
+
+### **Day 13: Should, Would, Must**
+- Use of should
+- Use of would
+- Use of must
+- Positive, negative and question sentences
+
+### **Day 14: Prepositions, conjunctions and interjections**
+- Prepositions
+- Conjunctions
+- Interjections
+- Sentence placement
+- Write 15 practice sentences
+
+## **Week 3: All 12 English tenses**
+
+### **Day 15: Simple Present and Present Continuous**
+- Simple Present formula
+- Present Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 16: Present Perfect and Present Perfect Continuous**
+- Present Perfect formula
+- Present Perfect Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 17: Simple Past and Past Continuous**
+- Simple Past formula
+- Past Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 18: Past Perfect and Past Perfect Continuous**
+- Past Perfect formula
+- Past Perfect Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 19: Simple Future and Future Continuous**
+- Simple Future formula
+- Future Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 20: Future Perfect and Future Perfect Continuous**
+- Future Perfect formula
+- Future Perfect Continuous formula
+- Positive sentences
+- Negative sentences
+- Questions
+- Daily-life examples
+
+### **Day 21: Revision of all 12 tenses**
+- Present tenses
+- Past tenses
+- Future tenses
+- Sentence structures
+- Positive, negative and question sentences
+- Hindi-to-English translation
+
+## **Week 4: Communication and speaking skills**
+
+### **Day 22: WH questions**
+- What
+- Why
+- When
+- Where
+- Who
+- How
+- Question formation
+
+### **Day 23: Yes/No questions**
+- Question formation
+- Subject-verb agreement
+- Positive and negative answers
+- Daily conversation practice
+
+### **Day 24: Active and Passive Voice**
+- Active voice
+- Passive voice
+- Voice conversion
+- Common tenses in passive voice
+- Practice sentences
+
+### **Day 25: Direct and Indirect Speech**
+- Direct speech
+- Indirect speech
+- Reporting verbs
+- Tense changes
+- Practice sentences
+
+### **Day 26: Conditional sentences and modal verbs**
+- Zero conditional
+- First conditional
+- Second conditional
+- Third conditional
+- Modal verbs
+
+### **Day 27: Daily-use vocabulary and common expressions**
+- 10 new words
+- Hindi meanings
+- Common expressions
+- Speaking practice
+- Sentence writing
+
+### **Day 28: Self-introduction and daily conversations**
+- Personal introduction
+- Family introduction
+- Hobbies
+- Daily routine
+- Common conversations
+
+### **Day 29: Storytelling and descriptions**
+- Story structure
+- Describing people
+- Describing places
+- Sequencing words
+- Speaking practice
+
+### **Day 30: Interview communication and final speaking test**
+- Interview introduction
+- Common interview questions
+- Clear pronunciation
+- Confident answers
+- Final speaking test
 
 # **16. Weekly study method**
 

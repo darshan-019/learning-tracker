@@ -118,7 +118,7 @@ export function parseRoadmapSeed(): SeedSubject[] {
     baseTools: [],
     track: 'parallel',
     hoursPerTopic: 6,
-    modules: [['English Speaking Roadmap', []]],
+    modules: [],
   };
 
   for (let i = 0; i < lines.length; i += 1) {
@@ -145,7 +145,19 @@ export function parseRoadmapSeed(): SeedSubject[] {
 
     const row = lines[i].match(/^\|\s*(Month\s+\d+|\d+)\s*\|\s*(.*?)\s*\|\s*$/);
     if (row && inDsaTable && dsa.modules.length === 1) dsa.modules[0][1].push(...splitTableTopics(row[2]));
-    if (row && inEnglishTable) english.modules[0][1].push(...splitTableTopics(row[2]));
+    if (row && inEnglishTable) english.modules[0]?.[1].push(...splitTableTopics(row[2]));
+
+    if (inEnglishTable) {
+      const englishDay = lines[i].match(/^### \*\*(.+?)\*\*$/);
+      if (englishDay) {
+        english.modules.push([englishDay[1].trim(), []]);
+        continue;
+      }
+      const englishTopic = lines[i].match(/^-\s+(.+)$/);
+      if (englishTopic && english.modules.length > 0) {
+        english.modules[english.modules.length - 1][1].push(cleanTopic(englishTopic[1]));
+      }
+    }
   }
 
   if (dsa.modules.some(([, topics]) => topics.length)) subjects.set(dsa.id, dsa);
