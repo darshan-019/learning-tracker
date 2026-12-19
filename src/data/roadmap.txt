@@ -1380,20 +1380,384 @@ Your final assessment should include:
 
 Keep your 12 AM–1 AM session for DSA throughout the year.
 
-| Period   | DSA topics                                |
-| -------- | ----------------------------------------- |
-| Month 1  | C++ revision, complexity, arrays, strings |
-| Month 2  | Searching, sorting, hashing               |
-| Month 3  | Two pointers, sliding window, prefix sum  |
-| Month 4  | Linked lists, stacks, queues              |
-| Month 5  | Recursion, backtracking                   |
-| Month 6  | Trees, binary trees, BST                  |
-| Month 7  | Heaps, priority queues                    |
-| Month 8  | Graphs, BFS, DFS                          |
-| Month 9  | Greedy algorithms                         |
-| Month 10 | Dynamic programming                       |
-| Month 11 | Advanced graphs, DP                       |
-| Month 12 | Revision, interview problems              |
+## **1. C++ Revision**
+- C++ Basics
+- Variables and Data Types
+- Operators
+- If-Else Statements
+- Loops
+- Functions
+- Arrays
+- Strings
+- Pointers and References
+- Classes and Objects
+- OOP Concepts
+- Constructors and Destructors
+- STL Basics
+
+## **2. Time and Space Complexity**
+- Time Complexity
+- Space Complexity
+- Big O Notation
+- Best, Average and Worst Case
+- Loop Complexity
+- Nested Loop Complexity
+- Recursive Complexity
+
+## **3. Arrays**
+- Array Traversal
+- Insertion and Deletion
+- Reverse Array
+- Maximum and Minimum
+- Second Largest Element
+- Remove Duplicates
+- Rotate Array
+- Move Zeros
+- Merge Sorted Arrays
+- Kadane's Algorithm
+- 2D Arrays
+- Matrix Problems
+
+## **4. Strings**
+- String Basics
+- String Traversal
+- Reverse String
+- Palindrome
+- Anagram
+- Character Frequency
+- Remove Duplicates
+- Substrings
+- Subsequences
+- String Compression
+- Longest Common Prefix
+
+## **5. Searching**
+- Linear Search
+- Binary Search
+- Recursive Binary Search
+- First and Last Occurrence
+- Lower Bound
+- Upper Bound
+- Search in Rotated Array
+- Search in 2D Matrix
+- Binary Search on Answer
+
+## **6. Sorting**
+- Bubble Sort
+- Selection Sort
+- Insertion Sort
+- Merge Sort
+- Quick Sort
+- Heap Sort
+- Counting Sort
+- Radix Sort
+- STL Sort
+- Custom Comparator
+
+## **7. Hashing**
+- Hashing Basics
+- Hash Functions
+- Hash Maps
+- Hash Sets
+- Frequency Counting
+- Duplicate Detection
+- Two Sum
+- Subarray Sum
+- Hash Collisions
+
+## **8. Two Pointers**
+- Opposite Direction Pointers
+- Same Direction Pointers
+- Fast and Slow Pointers
+- Pair Sum
+- Three Sum
+- Four Sum
+- Remove Duplicates
+- Container With Most Water
+- Trapping Rain Water
+
+## **9. Sliding Window**
+- Sliding Window Basics
+- Fixed Size Window
+- Variable Size Window
+- Maximum Sum Window
+- Minimum Size Window
+- Longest Substring
+- Frequency-Based Window
+- Sliding Window Maximum
+
+## **10. Prefix Sum**
+- Prefix Sum Basics
+- Running Sum
+- Suffix Sum
+- Range Sum
+- Subarray Sum
+- Prefix Sum with Hashing
+- 2D Prefix Sum
+- Difference Array
+- Prefix XOR
+
+## **11. Linked Lists**
+- Linked List Basics
+- Singly Linked List
+- Doubly Linked List
+- Circular Linked List
+- Insertion and Deletion
+- Reverse Linked List
+- Middle of Linked List
+- Cycle Detection
+- Merge Two Lists
+- Remove Nth Node
+- Intersection of Linked Lists
+
+## **12. Stacks**
+- Stack Basics
+- Stack Using Array
+- Stack Using Linked List
+- Push and Pop
+- Valid Parentheses
+- Infix, Prefix and Postfix
+- Expression Evaluation
+- Next Greater Element
+- Monotonic Stack
+- Min Stack
+
+## **13. Queues**
+- Queue Basics
+- Queue Using Array
+- Queue Using Linked List
+- Circular Queue
+- Deque
+- Priority Queue
+- Queue Using Stacks
+- Stack Using Queues
+- Monotonic Queue
+- BFS Application
+
+## **14. Recursion**
+- Recursion Basics
+- Base Condition
+- Recursive Calls
+- Call Stack
+- Recursion Tree
+- Factorial
+- Fibonacci
+- Reverse String
+- Recursion on Arrays
+- Recursive Binary Search
+- Recurrence Relations
+
+## **15. Backtracking**
+- Backtracking Basics
+- Subsets
+- Subsequences
+- Permutations
+- Combinations
+- Combination Sum
+- N-Queens
+- Sudoku Solver
+- Word Search
+- Palindrome Partitioning
+
+## **16. Trees**
+- Tree Basics
+- Tree Terminology
+- Root and Leaf Nodes
+- Tree Height and Depth
+- Binary Tree Introduction
+- Tree Representation
+- Tree Traversal
+- Preorder
+- Inorder
+- Postorder
+- Level Order
+
+## **17. Binary Trees**
+- Binary Tree Basics
+- Full Binary Tree
+- Complete Binary Tree
+- Perfect Binary Tree
+- Balanced Binary Tree
+- Tree Height
+- Tree Diameter
+- Lowest Common Ancestor
+- Boundary Traversal
+- Vertical Traversal
+- Top and Bottom View
+- Zigzag Traversal
+- Path Sum
+
+## **18. BST (Binary Search Tree)**
+- BST Basics
+- BST Properties
+- Search in BST
+- Insertion in BST
+- Deletion in BST
+- Minimum and Maximum
+- Inorder Successor
+- Inorder Predecessor
+- Validate BST
+- Kth Smallest Element
+- Kth Largest Element
+- Lowest Common Ancestor
+
+## **19. Heaps**
+- Heap Basics
+- Min Heap
+- Max Heap
+- Heap Representation
+- Heap Insertion
+- Heap Deletion
+- Heapify
+- Build Heap
+- Heap Sort
+- Kth Largest Element
+- Kth Smallest Element
+
+## **20. Priority Queues**
+- Priority Queue Basics
+- Min Priority Queue
+- Max Priority Queue
+- C++ STL Priority Queue
+- Custom Comparator
+- Pair-Based Priority Queue
+- Top K Elements
+- Merge K Sorted Lists
+- K Closest Points
+- Median from Data Stream
+
+## **21. Graphs**
+- Graph Basics
+- Directed Graph
+- Undirected Graph
+- Weighted Graph
+- Unweighted Graph
+- Graph Representation
+- Adjacency Matrix
+- Adjacency List
+- Connected Components
+- Graph Traversal
+- Cycle Basics
+
+## **22. BFS**
+- BFS Basics
+- Queue-Based Traversal
+- Visited Array
+- Level Order Traversal
+- Shortest Path in Unweighted Graph
+- Multi-Source BFS
+- Grid BFS
+- Connected Components
+- Bipartite Graph
+- Word Ladder
+
+## **23. DFS**
+- DFS Basics
+- Recursive DFS
+- Iterative DFS
+- Stack-Based Traversal
+- Visited Array
+- Cycle Detection
+- Connected Components
+- DFS on Grid
+- Path Finding
+- Topological Sorting
+
+## **24. Greedy Algorithms**
+- Greedy Basics
+- Greedy Choice Property
+- Activity Selection
+- Fractional Knapsack
+- Job Sequencing
+- Minimum Platforms
+- Jump Game
+- Gas Station
+- Meeting Rooms
+- Interval Scheduling
+
+## **25. Dynamic Programming**
+- DP Basics
+- Memoization
+- Tabulation
+- Fibonacci DP
+- Climbing Stairs
+- Frog Jump
+- House Robber
+- 1D DP
+- 2D DP
+- Grid DP
+- 0/1 Knapsack
+- Subset Sum
+- Longest Common Subsequence
+- Longest Increasing Subsequence
+- Edit Distance
+
+## **26. Advanced Graphs**
+- Topological Sorting
+- Kahn's Algorithm
+- Cycle Detection
+- Disjoint Set Union
+- Union by Rank
+- Union by Size
+- Path Compression
+- Dijkstra's Algorithm
+- Bellman-Ford Algorithm
+- Floyd-Warshall Algorithm
+- Prim's Algorithm
+- Kruskal's Algorithm
+- Minimum Spanning Tree
+- Strongly Connected Components
+- Bridges and Articulation Points
+
+## **27. Advanced DP**
+- Advanced 2D DP
+- Knapsack Variations
+- Unbounded Knapsack
+- Matrix Chain Multiplication
+- Interval DP
+- Bitmask DP
+- DP on Trees
+- DP on Strings
+- DP with Binary Search
+- Space Optimization
+
+## **28. Additional DSA Topics**
+- Bit Manipulation
+- Mathematics for DSA
+- Prime Numbers
+- GCD and LCM
+- Sieve of Eratosthenes
+- Trie
+- Trie Insertion and Search
+- Disjoint Set Union Revision
+- Segment Tree
+- Fenwick Tree
+- Monotonic Stack
+- Monotonic Queue
+- KMP Algorithm
+- Rabin-Karp Algorithm
+- Z Algorithm
+- Interval Problems
+
+## **29. Interview Preparation**
+- C++ Interview Questions
+- OOP Interview Questions
+- STL Interview Questions
+- Array Interview Problems
+- String Interview Problems
+- Linked List Interview Problems
+- Stack and Queue Problems
+- Tree Interview Problems
+- Graph Interview Problems
+- Greedy Interview Problems
+- DP Interview Problems
+- Easy Coding Problems
+- Medium Coding Problems
+- Hard Coding Problems
+- Time and Space Complexity Questions
+- Mock Interviews
+- Online Coding Assessments
+- Final Revision
 
 # **15. English speaking roadmap**
 

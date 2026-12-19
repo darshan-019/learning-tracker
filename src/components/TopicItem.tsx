@@ -93,7 +93,7 @@ function TopicItemBase({
             {topic.week && <span>Week {topic.week}</span>}
             {topic.completedAt && <span>Completed {topic.completedAt}</span>}
           </div>
-          {topic.checklistItems.length > 0 && (
+          {topic.checklistItems.length > 0 && topic.subjectId !== 'dsa-cpp' && (
             <div className="detail-block">
               <h4>Project checklist</h4>
               <ul className="checklist-list">
@@ -115,7 +115,28 @@ function TopicItemBase({
           )}
           <div className="detail-grid">
             <List title="Learning objectives" items={topic.objectives} />
-            <List title="Subtopics" items={topic.subtopics} />
+            {topic.subjectId === 'dsa-cpp' && topic.checklistItems.length > 0 ? (
+              <div className="detail-block">
+                <h4>Subtopics</h4>
+                <ul className="checklist-list">
+                  {topic.checklistItems.map((item) => (
+                    <li key={item.id}>
+                      <label className="checklist-item">
+                        <input
+                          type="checkbox"
+                          checked={item.completed}
+                          onChange={() => onToggleChecklistItem(topic.id, item.id)}
+                          aria-label={`${item.completed ? 'Mark' : 'Complete'} subtopic "${item.title}" for ${topic.title}`}
+                        />
+                        <span className={item.completed ? 'checklist-done' : ''}>{item.title}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <List title="Subtopics" items={topic.subtopics} />
+            )}
             <List title="Practical exercises" items={topic.exercises} />
             <List title="Coding assignments" items={topic.assignments} />
             <List title="Projects / tasks" items={topic.projects} />

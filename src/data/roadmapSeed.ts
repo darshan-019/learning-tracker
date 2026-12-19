@@ -106,7 +106,7 @@ export function parseRoadmapSeed(): SeedSubject[] {
     baseTools: ['cpp'],
     track: 'parallel',
     hoursPerTopic: 12,
-    modules: [['Daily DSA Roadmap', []]],
+    modules: [],
   };
   let inDsaTable = false;
   let inEnglishTable = false;
@@ -129,12 +129,26 @@ export function parseRoadmapSeed(): SeedSubject[] {
     }
     if (lines[i].includes('# **16. Weekly study method**')) inEnglishTable = false;
 
+    if (inDsaTable) {
+      const dsaModule = lines[i].match(/^## \*\*(.+?)\*\*$/);
+      if (dsaModule) {
+        dsa.modules.push([dsaModule[1].trim(), []]);
+        continue;
+      }
+
+      const dsaTopic = lines[i].match(/^-\s+(.+)$/);
+      if (dsaTopic && dsa.modules.length > 0) {
+        dsa.modules[dsa.modules.length - 1][1].push(cleanTopic(dsaTopic[1]));
+        continue;
+      }
+    }
+
     const row = lines[i].match(/^\|\s*(Month\s+\d+|\d+)\s*\|\s*(.*?)\s*\|\s*$/);
-    if (row && inDsaTable) dsa.modules[0][1].push(...splitTableTopics(row[2]));
+    if (row && inDsaTable && dsa.modules.length === 1) dsa.modules[0][1].push(...splitTableTopics(row[2]));
     if (row && inEnglishTable) english.modules[0][1].push(...splitTableTopics(row[2]));
   }
 
-  if (dsa.modules[0][1].length) subjects.set(dsa.id, dsa);
+  if (dsa.modules.some(([, topics]) => topics.length)) subjects.set(dsa.id, dsa);
   if (english.modules[0][1].length) subjects.set(english.id, english);
 
   return [...subjects.values()];

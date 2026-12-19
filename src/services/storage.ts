@@ -64,6 +64,7 @@ function refreshSeedData(previous: AppData, startDate: string): AppData {
   const extraSubjects = previous.subjects.filter((subject) => !seedSubjectIds.has(subject.id));
   const extraTopics = previous.topics.filter(
     (topic) =>
+      topic.subjectId !== 'dsa-cpp' &&
       !matchedIds.has(topic.id) &&
       !seedTopicIds.has(topic.id) &&
       !checklistKeys.has(`${topic.subjectId}\u0000${topic.module}\u0000${topic.title}`),

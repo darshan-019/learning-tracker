@@ -4,7 +4,7 @@ import { SEED_SUBJECTS, type SeedSubject } from './seedBank';
 import { SEED_TOOLS } from './toolCatalog';
 import { parseRoadmapSeed } from './roadmapSeed';
 
-export const DATA_VERSION = 6;
+export const DATA_VERSION = 8;
 const YEAR_DAYS = 365;
 
 /** "A, B and C" or "Heading: A, B and C" -> ["A","B","C"]; titles that aren't lists return []. */
@@ -46,6 +46,14 @@ function assignDays(subjects: SeedSubject[] = SEED_SUBJECTS): Map<string, number
     });
   }
   for (const s of subjects.filter((x) => x.track === 'parallel')) {
+    if (s.id === 'dsa-cpp') {
+      const modules = s.modules.filter(([, titles]) => titles.length > 0);
+      modules.forEach(([,], m) => {
+        const d = modules.length === 1 ? 1 : Math.round(1 + (m * (YEAR_DAYS - 1)) / (modules.length - 1));
+        days.set(`${s.id}:${m}:0`, d);
+      });
+      continue;
+    }
     const keys: string[] = [];
     s.modules.forEach(([, titles], m) => titles.forEach((_, i) => keys.push(`${s.id}:${m}:${i}`)));
     keys.forEach((k, idx) => {
@@ -64,6 +72,39 @@ function buildSubject(
 ): { subject: Subject; topics: Topic[] } {
   const topics: Topic[] = [];
   let order = 0;
+  if (s.id === 'dsa-cpp') {
+    s.modules.forEach(([module, subtopics], m) => {
+      if (subtopics.length === 0) return;
+      order += 1;
+      const title = module.replace(/^\d+\.\s*/, '');
+      const day = days.get(`${s.id}:${m}:0`) ?? null;
+      topics.push({
+        id: `${s.id}-${order}`,
+        subjectId: s.id,
+        module: 'Daily DSA Roadmap',
+        title,
+        description: `Daily DSA roadmap: ${title}`,
+        day,
+        week: day ? weekOfDay(day) : null,
+        objectives: [`Understand ${title}`, 'Explain the concepts and solve practice problems'],
+        subtopics,
+        checklistItems: subtopics.map((item, index) => ({
+          id: `${s.id}-${order}-subtopic-${index + 1}`,
+          title: item,
+          completed: false,
+        })),
+        toolIds: matchTools(title, s.baseTools),
+        exercises: [`Practise: ${title} (write the code or solve problems yourself)`],
+        assignments: [],
+        projects: [],
+        estimatedHours: s.hoursPerTopic,
+        completed: false,
+        completedAt: null,
+        notes: '',
+        order,
+      });
+    });
+  } else {
   s.modules.forEach(([module, titles], m) => {
     titles.forEach((title, i) => {
       order += 1;
@@ -100,6 +141,7 @@ function buildSubject(
       });
     });
   });
+  }
   const dayList = topics.map((t) => t.day ?? 1);
   const first = Math.min(...dayList);
   const last = Math.max(...dayList);
